@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallshelf: sort your wallpapers by screen size</title>
+<meta name="description" content="Sort a wallpaper folder by shape and resolution, right in your browser. Nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23e8a33d' d='M1 2h9v5H1zM12 2h3v5h-3zM0 8h16v1H0zM1 10h4v5H1zM7 10h8v5H7z'/></svg>">
+<style>
+  :root { color-scheme: light dark; --accent: #e8a33d; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 3rem 1rem; }
+  h1 { font-size: 2.4rem; margin: 0; }
+  h1 + p { font-size: 1.2rem; margin-top: .25rem; }
+  h2 { margin-top: 2.5rem; font-size: 1.15rem; }
+  button { font: inherit; padding: .6rem 1.1rem; border: 0; border-radius: .4rem; background: var(--accent); color: #111; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.5rem 0; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; padding: .25rem .5rem; border-bottom: 1px solid #8884; }
+  td:last-child, th:last-child { text-align: right; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Wallshelf</h1>
+<p>Put every wallpaper on the right shelf: sorted by screen shape and resolution.</p>
+
+<p>Pick a folder, check the plan, then copy. It runs in your browser: nothing is uploaded, nothing is installed,
+and your originals are never changed.</p>
+
+<p id="unsupported" hidden><strong>This browser cannot write to folders.</strong> Use Chrome, Edge or another
+Chromium browser on a computer (Brave needs the File System Access API enabled in its flags).</p>
+
+<div class="row">
+  <button id="pick">1. Choose wallpaper folder</button>
+  <button id="copy" disabled>2. Copy sorted to&hellip;</button>
+  <label><input type="checkbox" id="keep" checked> Keep my subfolders</label>
+</div>
+<p id="status" role="status"></p>
+<table id="plan" hidden><thead><tr><th>Folder</th><th>Images</th></tr></thead><tbody></tbody></table>
+
+<h2>How it sorts</h2>
+<p><code>Wallshelf / your folders / shape / resolution / image</code></p>
+<table>
+  <tr><th>Shape</th><th>Width &divide; height</th></tr>
+  <tr><td>superwide</td><td>3 or more (32:9)</td></tr>
+  <tr><td>ultrawide</td><td>2 to 3 (21:9)</td></tr>
+  <tr><td>landscape</td><td>1 to 2 (16:9, 16:10, 4:3)</td></tr>
+  <tr><td>portrait</td><td>under 1 (phones, rotated monitors)</td></tr>
+</table>
+<table>
+  <tr><th>Resolution</th><th>Short side at least</th></tr>
+  <tr><td>5K</td><td>2880</td></tr><tr><td>4K</td><td>2160</td></tr><tr><td>1440p</td><td>1440</td></tr>
+  <tr><td>1080p</td><td>1080</td></tr><tr><td>720p</td><td>720</td></tr><tr><td>small</td><td>less than 720</td></tr>
+</table>
+<p>Images the browser cannot decode (often HEIC, TIFF or JPEG XL) are copied to <code>_unreadable</code>.
+<a href="https://github.com/Haloman363/wallshelf">Source on GitHub</a>.</p>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
