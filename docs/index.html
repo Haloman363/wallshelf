@@ -18,6 +18,12 @@
   table { border-collapse: collapse; width: 100%; }
   td, th { text-align: left; padding: .25rem .5rem; border-bottom: 1px solid #8884; }
   td:last-child, th:last-child { text-align: right; }
+  input[type=number] { font: inherit; width: 6rem; }
+  summary { cursor: pointer; padding: .25rem 0; border-bottom: 1px solid #8884; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .75rem; margin: .75rem 0; }
+  figure { margin: 0; }
+  img { width: 100%; height: 7rem; object-fit: contain; background: #8882; }
+  figcaption { font-size: .75rem; overflow-wrap: anywhere; }
   a { color: inherit; }
 </style>
 </head>
@@ -25,19 +31,32 @@
 <h1>Wallshelf</h1>
 <p>Put every wallpaper on the right shelf: sorted by screen shape and resolution.</p>
 
-<p>Pick a folder, check the plan, then copy. It runs in your browser: nothing is uploaded, nothing is installed,
-and your originals are never changed.</p>
+<p>Pick a folder, check the plan, then copy. It runs on your computer: nothing is uploaded, and your originals
+are only removed if you choose to move them.</p>
+<p id="download"><a href="https://github.com/Haloman363/wallshelf/releases/latest/download/Wallshelf-x86_64.AppImage">Download
+for Linux (AppImage, x86_64)</a>, or use it right here.</p>
 
-<p id="unsupported" hidden><strong>This browser cannot write to folders.</strong> Use Chrome, Edge or another
-Chromium browser on a computer (Brave needs the File System Access API enabled in its flags).</p>
+<p id="fallback" hidden><strong>This browser cannot write to folders</strong>, so Wallshelf gives you a ZIP instead.
+For direct copy and move, use the Linux app or a Chromium browser.</p>
 
 <div class="row">
   <button id="pick">1. Choose wallpaper folder</button>
   <button id="copy" disabled>2. Copy sorted to&hellip;</button>
+  <input type="file" id="folder" webkitdirectory hidden>
+</div>
+<div class="row">
   <label><input type="checkbox" id="keep" checked> Keep my subfolders</label>
+  <label><input type="checkbox" id="dedupe" checked> Skip exact duplicates</label>
+  <label id="move-label"><input type="checkbox" id="move"> Move instead of copy</label>
+</div>
+<div class="row">
+  <label><input type="checkbox" id="fit"> Only images that cover</label>
+  <span><input type="number" id="width" min="1" aria-label="Screen width" placeholder="width"> &times;
+    <input type="number" id="height" min="1" aria-label="Screen height" placeholder="height"></span>
+  <button id="mine">Use my screen</button>
 </div>
 <p id="status" role="status"></p>
-<table id="plan" hidden><thead><tr><th>Folder</th><th>Images</th></tr></thead><tbody></tbody></table>
+<div id="plan"></div>
 
 <h2>How it sorts</h2>
 <p><code>Wallshelf / your folders / shape / resolution / image</code></p>

@@ -1,30 +1,33 @@
 # Wallshelf
 
-Sort a wallpaper folder by screen shape and resolution, in your browser. Nothing is uploaded or installed,
-and originals are never changed.
+Sort a wallpaper folder by screen shape and resolution. Nothing is uploaded.
 
-**https://haloman363.github.io/wallshelf/**
+- **Web:** https://wallshelf.haloman.meme
+- **Linux:** [Wallshelf-x86_64.AppImage](https://github.com/Haloman363/wallshelf/releases/latest/download/Wallshelf-x86_64.AppImage)
+  (`chmod +x`, then run)
 
-Choose your folder, check the plan, then copy. Output goes to
-`Wallshelf/<your folders>/<shape>/<resolution>/`. The site lists the exact rules.
+Choose your folder, check the plan, then copy. Output goes to `Wallshelf/<your folders>/<shape>/<resolution>/`.
+The site lists the exact rules.
 
-- Any folder depth, including images at the top level
-- Shapes: superwide, ultrawide, landscape, portrait
-- Resolutions: 5K, 4K, 1440p, 1080p, 720p, small (judged on the short side)
+- Any folder depth; shapes from superwide to portrait; resolutions from 5K to under 720p
+- Thumbnails for every folder in the plan
+- Exact duplicates are skipped; look-alikes (resized or re-encoded copies) are listed for you to check
+- Filter to the images that cover your screen
+- Copy, or move: an original is deleted only after its copy is read back and matches
 - Safe to run again: identical files are skipped, name clashes are numbered, nothing is overwritten
 
-Needs a desktop Chromium browser (Chrome, Edge; Brave with the File System Access API flag).
+In Firefox and Safari the result is a ZIP (under 4 GB) and Move is not available.
 
 ## Development
 
-No build step, no dependencies.
+    npm ci
+    npm test          # sorting rules, duplicate grouping, ZIP writer
+    npm start         # desktop app
+    npm run dist      # AppImage in dist/
 
-    node test.mjs                        # sorting rules
-    python3 -m http.server -d docs       # the site, at http://localhost:8000
-
-`docs/` is published by GitHub Pages from `main`.
+The website is `docs/` with no build step, published by GitHub Pages from `main`. The desktop app is the same
+page in Electron. To release, set the version in `package.json` and push a `v*` tag.
 
 ## History
 
 Started as `image-sort.ps1`, a Windows-only PowerShell script (see the first commit).
-Ideas for what comes next are in the [issues](https://github.com/Haloman363/wallshelf/issues).
