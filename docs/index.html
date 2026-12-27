@@ -42,15 +42,28 @@ h2 { font-size:1.9rem; letter-spacing:-.02em; margin:64px 0 8px; }
 .card p { margin:0; color:var(--muted); font-size:.95rem; }
 pre { background:#0a070a; border:1px solid var(--line); border-radius:14px; padding:18px 20px; overflow-x:auto; font:14px/1.8 ui-monospace,"JetBrains Mono",Menlo,monospace; }
 pre span { color:#8d6a80; }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding-top:64px; }
+.split h2 { margin-top:0; }
+.split img { width:100%; height:auto; max-width:440px; display:block; margin:0 auto; border-radius:16px; border:1px solid var(--line); }
+ul.ticks { list-style:none; padding:0; margin:0; }
+ul.ticks li { padding-left:28px; margin-bottom:12px; position:relative; color:var(--muted); }
+ul.ticks li::before { content:""; position:absolute; left:0; top:.45em; width:14px; height:8px; border-left:3px solid var(--pink); border-bottom:3px solid var(--pink); transform:rotate(-45deg); }
+ul.ticks strong { color:var(--text); }
+table { width:100%; border-collapse:collapse; background:var(--surface); border-radius:14px; overflow:hidden; }
+th, td { text-align:left; padding:11px 18px; border-bottom:1px solid var(--line); }
+td { color:var(--muted); }
+td code { overflow-wrap:anywhere; }
+.code { position:relative; }
+.copy { position:absolute; top:10px; right:10px; background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:5px 12px; font:600 12px system-ui,sans-serif; cursor:pointer; }
 footer { border-top:1px solid var(--line); margin-top:72px; padding:28px 0 48px; color:var(--muted); font-size:.9rem; }
-@media (max-width:780px) { .hero { grid-template-columns:1fr; padding-top:24px; } }
+@media (max-width:780px) { .hero, .split { grid-template-columns:1fr; } .hero { padding-top:24px; } nav .links a.hide-sm { display:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav>
     <a class="brand" href="#"><img src="assets/icon.svg" alt="">Wallshelf</a>
-    <div class="links"><a href="#install">Install</a><a href="https://github.com/Haloman363/wallshelf">GitHub</a></div>
+    <div class="links"><a class="hide-sm" href="#sorting">Sorting</a><a class="hide-sm" href="#duplicates">Duplicates</a><a class="hide-sm" href="#safety">Safety</a><a href="#install">Install</a><a href="https://github.com/Haloman363/wallshelf">GitHub</a></div>
   </nav>
 
   <header class="hero">
@@ -77,18 +90,80 @@ footer { border-top:1px solid var(--line); margin-top:72px; padding:28px 0 48px;
     <div class="card"><h3>Your folders stay</h3><p>Keep your own categories and sort inside them, or flatten them.</p></div>
   </div>
 
+  <section id="sorting">
+    <h2>How it sorts</h2>
+    <p class="sub">Shape first, then the largest screen the image fully covers, judged on its short side.</p>
+    <table>
+      <tr><th>Shape</th><th>Width &divide; height</th><th>Typical screens</th></tr>
+      <tr><td>superwide</td><td>3 or more</td><td>32:9</td></tr>
+      <tr><td>ultrawide</td><td>2 to 3</td><td>21:9</td></tr>
+      <tr><td>landscape</td><td>1 to 2</td><td>16:9, 16:10, 4:3</td></tr>
+      <tr><td>portrait</td><td>under 1</td><td>phones, rotated monitors</td></tr>
+    </table>
+    <p class="note">Resolution folders: 5K, 4K, 1440p, 1080p, 720p and small. Files that cannot be decoded go to <code>_unreadable</code>.</p>
+  </section>
+
+  <section id="duplicates" class="split">
+    <div>
+      <h2>Clear out the copies</h2>
+      <ul class="ticks">
+        <li><strong>Exact duplicates are skipped.</strong> Identical files are sorted once.</li>
+        <li><strong>Look-alikes are listed.</strong> Resized or re-saved copies are shown together for you to judge.</li>
+        <li><strong>Your call.</strong> Nothing is dropped just because it looks similar.</li>
+      </ul>
+    </div>
+    <img src="assets/lookalikes.png" width="720" height="780" loading="lazy" alt="A wallpaper and its smaller copy listed as look-alikes">
+  </section>
+
+  <section class="split">
+    <img src="assets/screen-filter.png" width="720" height="780" loading="lazy" alt="Screen filter opened, with width and height">
+    <div>
+      <h2>Only what fits your screen</h2>
+      <ul class="ticks">
+        <li><strong>Starts at your monitor's size.</strong> Change it for any other screen.</li>
+        <li><strong>No upscaling.</strong> Images too small to cover it are left out of the plan.</li>
+        <li><strong>Your categories stay.</strong> Sort inside your own folders, or flatten them.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="safety" class="split">
+    <div>
+      <h2>Careful with your files</h2>
+      <ul class="ticks">
+        <li><strong>Plan first.</strong> Nothing is written until you pick a destination.</li>
+        <li><strong>Never overwrites.</strong> A name clash becomes "name (2)".</li>
+        <li><strong>Verified move.</strong> An original is deleted only after its copy matches.</li>
+        <li><strong>No uploads.</strong> Everything stays on your computer.</li>
+      </ul>
+    </div>
+    <img src="assets/move.png" width="720" height="780" loading="lazy" alt="Confirmation before moving 8 images">
+  </section>
+
   <section id="install">
     <h2>Install</h2>
-    <p class="sub">Download, make it executable, run it.</p>
-<pre>chmod +x Wallshelf-x86_64.AppImage
-./Wallshelf-x86_64.AppImage
-
-<span># needs your distro's GTK bindings, e.g. on Ubuntu:</span>
-sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1</pre>
-    <p class="note">New and tested only on a virtual display with sample images, so try Copy before Move on your own collection. Add the AppImage to Gear Lever to get updates.</p>
+    <p class="sub">Download the AppImage, make it executable, run it. Add it to Gear Lever to get updates.</p>
+<pre class="code" id="cmd"><button class="copy" type="button">Copy</button><code>chmod +x Wallshelf-x86_64.AppImage
+./Wallshelf-x86_64.AppImage</code></pre>
+    <table>
+      <tr><th>Distro</th><th>Dependencies</th></tr>
+      <tr><td>Fedora, Bazzite, Kinoite</td><td><code>sudo dnf install python3-gobject gtk4 libadwaita</code></td></tr>
+      <tr><td>Ubuntu 24.04+, Debian 13+</td><td><code>sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1</code></td></tr>
+      <tr><td>Arch, Manjaro</td><td><code>sudo pacman -S python-gobject gtk4 libadwaita</code></td></tr>
+    </table>
+    <p class="note">New: tested with generated sample images, so try Copy before Move on your own collection.</p>
   </section>
 
   <footer>MIT licensed. &middot; <a href="https://github.com/Haloman363/wallshelf/issues">Report an issue</a></footer>
 </div>
+<script>
+document.querySelector(".copy").addEventListener("click", function () {
+  var btn = this;
+  navigator.clipboard.writeText(document.querySelector("#cmd code").textContent).then(function () {
+    btn.textContent = "Copied";
+    setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+  });
+});
+</script>
 </body>
 </html>

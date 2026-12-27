@@ -15,6 +15,24 @@ jobs:
       - run: node tests/web.mjs
       - run: /usr/bin/python3 -c 'import wallshelf as w; print(*w.plan(w.scan(w.demo_folder())), sep="\n")'
 
+  fedora:
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: dnf install -y python3-gobject gtk4 libadwaita
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 wallshelf.py --version
+
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm python-gobject gtk4 libadwaita
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tests -v
+      - run: python wallshelf.py --version
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: test
