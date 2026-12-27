@@ -13,7 +13,6 @@ if (!canWrite) {
   $('move-label').hidden = true;
   $('copy').textContent = '2. Download sorted ZIP';
 }
-if (navigator.userAgent.includes('Electron')) $('download').hidden = true;
 
 async function* walk(dir, dirs = []) {
   for await (const [name, handle] of dir.entries()) {

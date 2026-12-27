@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { shape, tier, destination, IMAGE } from './docs/sort.js';
+import { shape, tier, destination, IMAGE } from '../docs/app/sort.js';
 
 const cases = [
   [1920, 1080, 'landscape', '1080p'],
@@ -20,8 +20,8 @@ assert.deepEqual(destination(['games'], null, false), ['_unreadable', 'games']);
 assert(IMAGE.test('a.JPG') && IMAGE.test('a.heic') && !IMAGE.test('notes.txt'));
 console.log('ok');
 
-const { plan, numbered, dhash, lookalikes } = await import('./docs/sort.js');
-const { zip, crc32 } = await import('./docs/zip.js');
+const { plan, numbered, dhash, lookalikes } = await import('../docs/app/sort.js');
+const { zip, crc32 } = await import('../docs/app/zip.js');
 
 const images = [
   { dirs: ['a'], name: 'big.png', size: [3840, 2160] },

@@ -1,34 +1,4 @@
 {
-  "name": "wallshelf",
-  "productName": "Wallshelf",
-  "version": "1.0.0",
-  "description": "Sort your wallpapers by screen shape and resolution",
-  "author": "Haloman363",
-  "license": "MIT",
-  "homepage": "https://wallshelf.haloman.meme",
   "type": "module",
-  "main": "electron/main.js",
-  "scripts": {
-    "test": "node test.mjs",
-    "start": "electron .",
-    "dist": "electron-builder --linux AppImage --publish never"
-  },
-  "build": {
-    "appId": "meme.haloman.wallshelf",
-    "files": [
-      "docs/**",
-      "electron/**"
-    ],
-    "linux": {
-      "category": "Utility",
-      "icon": "build/icon.png",
-      "artifactName": "Wallshelf-x86_64.AppImage",
-      "syncDesktopName": true
-    }
-  },
-  "devDependencies": {
-    "electron": "^45.8.2",
-    "electron-builder": "^26.18.0"
-  },
-  "desktopName": "wallshelf.desktop"
+  "private": true
 }

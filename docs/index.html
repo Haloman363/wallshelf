@@ -3,78 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wallshelf: sort your wallpapers by screen size</title>
-<meta name="description" content="Sort a wallpaper folder by shape and resolution, right in your browser. Nothing is uploaded.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23e8a33d' d='M1 2h9v5H1zM12 2h3v5h-3zM0 8h16v1H0zM1 10h4v5H1zM7 10h8v5H7z'/></svg>">
+<title>Wallshelf: sort your wallpapers by screen</title>
+<meta name="description" content="Sort a wallpaper folder by screen shape and resolution on Linux. Finds duplicates, filters to your screen, never overwrites. A small, free AppImage.">
+<meta property="og:title" content="Wallshelf">
+<meta property="og:description" content="Every wallpaper on the right shelf.">
+<meta property="og:image" content="https://wallshelf.haloman.meme/assets/main.png">
+<meta property="og:url" content="https://wallshelf.haloman.meme/">
+<link rel="canonical" href="https://wallshelf.haloman.meme/">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme: light dark; --accent: #e8a33d; }
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 3rem 1rem; }
-  h1 { font-size: 2.4rem; margin: 0; }
-  h1 + p { font-size: 1.2rem; margin-top: .25rem; }
-  h2 { margin-top: 2.5rem; font-size: 1.15rem; }
-  button { font: inherit; padding: .6rem 1.1rem; border: 0; border-radius: .4rem; background: var(--accent); color: #111; cursor: pointer; }
-  button:disabled { opacity: .4; cursor: default; }
-  .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.5rem 0; }
-  table { border-collapse: collapse; width: 100%; }
-  td, th { text-align: left; padding: .25rem .5rem; border-bottom: 1px solid #8884; }
-  td:last-child, th:last-child { text-align: right; }
-  input[type=number] { font: inherit; width: 6rem; }
-  summary { cursor: pointer; padding: .25rem 0; border-bottom: 1px solid #8884; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .75rem; margin: .75rem 0; }
-  figure { margin: 0; }
-  img { width: 100%; height: 7rem; object-fit: contain; background: #8882; }
-  figcaption { font-size: .75rem; overflow-wrap: anywhere; }
-  a { color: inherit; }
+:root { --bg:#0f0b0e; --surface:#1a1319; --line:#322431; --text:#f7eef4; --muted:#b39fae; --warm:#ff8a65; --pink:#ff5c9d; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Cantarell,sans-serif; overflow-x:hidden;
+  background-image: radial-gradient(600px 420px at 15% 0%, #ff8a6526, transparent), radial-gradient(600px 420px at 85% 12%, #ff5c9d1c, transparent); background-repeat:no-repeat; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+a { color:var(--pink); }
+nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
+.brand { display:flex; gap:10px; align-items:center; color:var(--text); text-decoration:none; font-weight:800; }
+.brand img { width:32px; height:32px; }
+nav .links a { color:var(--muted); text-decoration:none; margin-left:22px; }
+nav .links a:hover { color:var(--text); }
+.hero { display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; padding:48px 0 64px; }
+h1 { font-size:clamp(2.4rem,6vw,4.2rem); line-height:1.05; letter-spacing:-.03em; margin:0 0 18px; }
+.grad { background:linear-gradient(90deg,var(--warm),var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead { color:var(--muted); font-size:1.15rem; margin:0 0 28px; max-width:34em; }
+.btns { display:flex; gap:12px; flex-wrap:wrap; }
+.btn { padding:13px 24px; border-radius:12px; font-weight:700; text-decoration:none; color:var(--text); border:1px solid var(--line); background:var(--surface); }
+.btn.primary { border:0; color:#0f0b0e; background:linear-gradient(90deg,#ffa387,var(--pink)); }
+.btn:hover { filter:brightness(1.12); }
+.note { color:var(--muted); font-size:.88rem; margin-top:14px; }
+.shot img { width:100%; max-width:440px; display:block; margin:0 auto; border-radius:16px; border:1px solid var(--line); box-shadow:0 30px 80px #0009, 0 0 90px #ff8a6530; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; }
+h2 { font-size:1.9rem; letter-spacing:-.02em; margin:64px 0 8px; }
+.sub { color:var(--muted); margin:0 0 24px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+.card h3 { margin:0 0 6px; font-size:1.05rem; }
+.card p { margin:0; color:var(--muted); font-size:.95rem; }
+pre { background:#0a070a; border:1px solid var(--line); border-radius:14px; padding:18px 20px; overflow-x:auto; font:14px/1.8 ui-monospace,"JetBrains Mono",Menlo,monospace; }
+pre span { color:#8d6a80; }
+footer { border-top:1px solid var(--line); margin-top:72px; padding:28px 0 48px; color:var(--muted); font-size:.9rem; }
+@media (max-width:780px) { .hero { grid-template-columns:1fr; padding-top:24px; } }
 </style>
 </head>
 <body>
-<h1>Wallshelf</h1>
-<p>Put every wallpaper on the right shelf: sorted by screen shape and resolution.</p>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="assets/icon.svg" alt="">Wallshelf</a>
+    <div class="links"><a href="#install">Install</a><a href="https://github.com/Haloman363/wallshelf">GitHub</a></div>
+  </nav>
 
-<p>Pick a folder, check the plan, then copy. It runs on your computer: nothing is uploaded, and your originals
-are only removed if you choose to move them.</p>
-<p id="download"><a href="https://github.com/Haloman363/wallshelf/releases/latest/download/Wallshelf-x86_64.AppImage">Download
-for Linux (AppImage, x86_64)</a>, or use it right here.</p>
+  <header class="hero">
+    <div>
+      <h1>Every wallpaper,<br><span class="grad">on its shelf.</span></h1>
+      <p class="lead">Point Wallshelf at a messy folder. It sorts everything by screen shape and resolution, shows you the plan first, and never overwrites a file.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/Haloman363/wallshelf/releases/latest/download/Wallshelf-x86_64.AppImage">Download AppImage</a>
+        <a class="btn" href="https://github.com/Haloman363/wallshelf">View source</a>
+      </div>
+      <p class="note">Free and open source. x86_64, GTK 4, libadwaita 1.5+. Or <a href="app/">try it in your browser</a>.</p>
+    </div>
+    <div class="shot"><img src="assets/main.png" alt="Wallshelf window listing the folders each wallpaper will go to, with thumbnails"></div>
+  </header>
 
-<p id="fallback" hidden><strong>This browser cannot write to folders</strong>, so Wallshelf gives you a ZIP instead.
-For direct copy and move, use the Linux app or a Chromium browser.</p>
+  <h2>Small and to the point</h2>
+  <p class="sub">Choose a folder, check the plan, copy or move.</p>
+  <div class="grid">
+    <div class="card"><h3>Shape and resolution</h3><p>Superwide, ultrawide, landscape and portrait, from 5K down to under 720p.</p></div>
+    <div class="card"><h3>See it first</h3><p>Every destination folder is listed, with thumbnails, before anything happens.</p></div>
+    <div class="card"><h3>Duplicates</h3><p>Exact copies are skipped. Resized or re-encoded look-alikes are listed for you to check.</p></div>
+    <div class="card"><h3>Fits your screen</h3><p>Keep only the images that cover your monitor without upscaling.</p></div>
+    <div class="card"><h3>Careful with files</h3><p>Nothing is overwritten. A move deletes an original only after its copy is verified.</p></div>
+    <div class="card"><h3>Your folders stay</h3><p>Keep your own categories and sort inside them, or flatten them.</p></div>
+  </div>
 
-<div class="row">
-  <button id="pick">1. Choose wallpaper folder</button>
-  <button id="copy" disabled>2. Copy sorted to&hellip;</button>
-  <input type="file" id="folder" webkitdirectory hidden>
+  <section id="install">
+    <h2>Install</h2>
+    <p class="sub">Download, make it executable, run it.</p>
+<pre>chmod +x Wallshelf-x86_64.AppImage
+./Wallshelf-x86_64.AppImage
+
+<span># needs your distro's GTK bindings, e.g. on Ubuntu:</span>
+sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1</pre>
+    <p class="note">New and tested only on a virtual display with sample images, so try Copy before Move on your own collection. Add the AppImage to Gear Lever to get updates.</p>
+  </section>
+
+  <footer>MIT licensed. &middot; <a href="https://github.com/Haloman363/wallshelf/issues">Report an issue</a></footer>
 </div>
-<div class="row">
-  <label><input type="checkbox" id="keep" checked> Keep my subfolders</label>
-  <label><input type="checkbox" id="dedupe" checked> Skip exact duplicates</label>
-  <label id="move-label"><input type="checkbox" id="move"> Move instead of copy</label>
-</div>
-<div class="row">
-  <label><input type="checkbox" id="fit"> Only images that cover</label>
-  <span><input type="number" id="width" min="1" aria-label="Screen width" placeholder="width"> &times;
-    <input type="number" id="height" min="1" aria-label="Screen height" placeholder="height"></span>
-  <button id="mine">Use my screen</button>
-</div>
-<p id="status" role="status"></p>
-<div id="plan"></div>
-
-<h2>How it sorts</h2>
-<p><code>Wallshelf / your folders / shape / resolution / image</code></p>
-<table>
-  <tr><th>Shape</th><th>Width &divide; height</th></tr>
-  <tr><td>superwide</td><td>3 or more (32:9)</td></tr>
-  <tr><td>ultrawide</td><td>2 to 3 (21:9)</td></tr>
-  <tr><td>landscape</td><td>1 to 2 (16:9, 16:10, 4:3)</td></tr>
-  <tr><td>portrait</td><td>under 1 (phones, rotated monitors)</td></tr>
-</table>
-<table>
-  <tr><th>Resolution</th><th>Short side at least</th></tr>
-  <tr><td>5K</td><td>2880</td></tr><tr><td>4K</td><td>2160</td></tr><tr><td>1440p</td><td>1440</td></tr>
-  <tr><td>1080p</td><td>1080</td></tr><tr><td>720p</td><td>720</td></tr><tr><td>small</td><td>less than 720</td></tr>
-</table>
-<p>Images the browser cannot decode (often HEIC, TIFF or JPEG XL) are copied to <code>_unreadable</code>.
-<a href="https://github.com/Haloman363/wallshelf">Source on GitHub</a>.</p>
-
-<script type="module" src="app.js"></script>
 </body>
 </html>
