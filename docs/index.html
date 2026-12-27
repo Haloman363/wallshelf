@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wallshelf: sort your wallpapers by screen</title>
-<meta name="description" content="Sort a wallpaper folder by screen shape and resolution on Linux. Finds duplicates, filters to your screen, never overwrites. A small, free AppImage.">
+<meta name="description" content="Sort a wallpaper folder by screen shape and resolution on Linux and Windows. Finds duplicates, filters to your screen, never overwrites. Free and open source.">
 <meta property="og:title" content="Wallshelf">
 <meta property="og:description" content="Every wallpaper on the right shelf.">
 <meta property="og:image" content="https://wallshelf.haloman.meme/assets/main.png">
@@ -71,10 +71,11 @@ footer { border-top:1px solid var(--line); margin-top:72px; padding:28px 0 48px;
       <h1>Every wallpaper,<br><span class="grad">on its shelf.</span></h1>
       <p class="lead">Point Wallshelf at a messy folder. It sorts everything by screen shape and resolution, shows you the plan first, and never overwrites a file.</p>
       <div class="btns">
-        <a class="btn primary" href="https://github.com/Haloman363/wallshelf/releases/latest/download/Wallshelf-x86_64.AppImage">Download AppImage</a>
+        <a class="btn primary" href="https://github.com/Haloman363/wallshelf/releases/latest/download/Wallshelf-x86_64.AppImage">Download for Linux</a>
+        <a class="btn" href="https://github.com/Haloman363/wallshelf/releases/latest/download/Wallshelf-x86_64.exe">Download for Windows</a>
         <a class="btn" href="https://github.com/Haloman363/wallshelf">View source</a>
       </div>
-      <p class="note">Free and open source. x86_64, GTK 4, libadwaita 1.5+. Or <a href="app/">try it in your browser</a>.</p>
+      <p class="note">Free and open source, x86_64. Linux AppImage or portable Windows 10/11 program. Or <a href="app/">try it in your browser</a>.</p>
     </div>
     <div class="shot"><img src="assets/main.png" alt="Wallshelf window listing the folders each wallpaper will go to, with thumbnails"></div>
   </header>
@@ -142,7 +143,7 @@ footer { border-top:1px solid var(--line); margin-top:72px; padding:28px 0 48px;
 
   <section id="install">
     <h2>Install</h2>
-    <p class="sub">Download the AppImage, make it executable, run it. Add it to Gear Lever to get updates.</p>
+    <p class="sub">Linux: download the AppImage, make it executable, run it. Add it to Gear Lever to get updates.</p>
 <pre class="code" id="cmd"><button class="copy" type="button">Copy</button><code>chmod +x Wallshelf-x86_64.AppImage
 ./Wallshelf-x86_64.AppImage</code></pre>
     <table>
@@ -151,6 +152,7 @@ footer { border-top:1px solid var(--line); margin-top:72px; padding:28px 0 48px;
       <tr><td>Ubuntu 24.04+, Debian 13+</td><td><code>sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1</code></td></tr>
       <tr><td>Arch, Manjaro</td><td><code>sudo pacman -S python-gobject gtk4 libadwaita</code></td></tr>
     </table>
+    <p class="note"><strong>Windows:</strong> download <code>Wallshelf-x86_64.exe</code> and run it; nothing to install. It is not code signed, so SmartScreen may ask you to choose More info, then Run anyway. The Windows build is tested only automatically so far.</p>
     <p class="note">New: tested with generated sample images, so try Copy before Move on your own collection.</p>
   </section>
 

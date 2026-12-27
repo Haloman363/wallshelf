@@ -20,6 +20,7 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ff6f86">
   <img alt="GTK 4 + libadwaita" src="https://img.shields.io/badge/GTK4-libadwaita-3584e4">
   <img alt="Python 3" src="https://img.shields.io/badge/python-3-yellow">
+  <img alt="Linux and Windows" src="https://img.shields.io/badge/runs%20on-Linux%20%7C%20Windows-5b6270">
 </p>
 
 <p align="center">
@@ -32,7 +33,7 @@ Nothing is uploaded and nothing is ever overwritten.
 
 ## Quick start
 
-**AppImage:** download `Wallshelf-x86_64.AppImage` from the
+**Linux (AppImage):** download `Wallshelf-x86_64.AppImage` from the
 [latest release](https://github.com/Haloman363/wallshelf/releases/latest), then:
 
 ```bash
@@ -42,7 +43,13 @@ chmod +x Wallshelf-x86_64.AppImage
 
 It knows its GitHub update source, so Gear Lever can update it.
 
-**From source:**
+**Windows 10 and 11:** download
+[`Wallshelf-x86_64.exe`](https://github.com/Haloman363/wallshelf/releases/latest/download/Wallshelf-x86_64.exe)
+and run it. It is a single portable program with everything inside, so there is nothing to install. It is not
+code signed, so SmartScreen may warn you: **More info**, then **Run anyway**. The first start takes a few
+seconds while it unpacks.
+
+**From source (Linux):**
 
 ```bash
 git clone https://github.com/Haloman363/wallshelf.git
@@ -132,7 +139,7 @@ screen filter leaves out images that are too small. The duplicates are listed un
 
 **Why did a 1920×1200 image go to `1080p`?** It covers a 1080p screen, not a 1440p one.
 
-**Does it work on Windows, macOS or without installing anything?** The
+**Is there a macOS version, or one I do not have to download?** The
 [browser version](https://wallshelf.haloman.meme/app/) sorts the same way. Chrome and Edge can copy and
 move; Firefox and Safari give you a ZIP.
 
@@ -144,6 +151,7 @@ tab-separated, without opening a window.
 - A folder row shows its first 200 thumbnails. All of its images are still sorted.
 - Look-alike detection skips flat, featureless images, and can miss heavily cropped or edited copies.
 - New: it has been tested with generated sample images, not yet with large real libraries.
+- The Windows build is tested only by CI (tests, then launching the program); it has not been used by hand on a PC.
 
 ## For developers
 
@@ -157,7 +165,8 @@ node tests/web.mjs                         # the browser version in docs/app/
 ./build-appimage.sh                        # needs appimagetool and zsync
 ```
 
-CI runs the tests on Ubuntu, Fedora and Arch. Pushing a `v*` tag builds the AppImage and publishes a release.
+CI runs the tests on Ubuntu, Fedora, Arch and Windows, and builds the Windows program with PyInstaller
+(`wallshelf.spec`, under MSYS2). Pushing a `v*` tag publishes a release with the AppImage and the `.exe`.
 
 ## License
 
