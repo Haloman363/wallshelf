@@ -15,7 +15,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 if "--version" in sys.argv:
     print(f"Wallshelf {VERSION}")
     sys.exit(0)
@@ -143,8 +143,11 @@ def mark_duplicates(images):
 
 
 def within(path, folder):
-    path, folder = os.path.realpath(path), os.path.realpath(folder)
-    return os.path.commonpath([path, folder]) == folder
+    path, folder = (os.path.normcase(os.path.realpath(p)) for p in (path, folder))
+    try:
+        return os.path.commonpath([path, folder]) == folder
+    except ValueError:  # different Windows drives
+        return False
 
 
 def output_folder(source, target):
@@ -541,7 +544,7 @@ def run_gui(folder, shot):
                     self.similar = lookalikes(self.images)
                     self.toast(f"{written} copied, {skipped} already there"
                                + (f", {len(moved)} originals removed" if move else "")
-                               + (f", {len(failed)} failed (see terminal)" if failed else ""))
+                               + (f", {len(failed)} failed: {', '.join(i.name for i in failed[:3])}" if failed else ""))
                 self.render()
                 self.set_busy(False, self.summary())
             self.background(job, finish)
@@ -556,7 +559,8 @@ def run_gui(folder, shot):
     class App(Adw.Application):
         def __init__(self):
             super().__init__(application_id=APP_ID,
-                             flags=Gio.ApplicationFlags.NON_UNIQUE if shot or DEMO else Gio.ApplicationFlags.DEFAULT_FLAGS)
+                             # no session bus on Windows to be unique on
+                             flags=Gio.ApplicationFlags.NON_UNIQUE if shot or DEMO or os.name == "nt" else Gio.ApplicationFlags.DEFAULT_FLAGS)
             for name, run in (("website", lambda: Gio.AppInfo.launch_default_for_uri(WEBSITE, None)),
                               ("about", self.about)):
                 action = Gio.SimpleAction(name=name)

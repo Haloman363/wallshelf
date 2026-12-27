@@ -33,19 +33,46 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python wallshelf.py --version
 
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          pacboy: python:p python-gobject:p gtk4:p libadwaita:p adwaita-icon-theme:p librsvg:p webp-pixbuf-loader:p pyinstaller:p
+      - run: python -m unittest discover -s tests -v
+      - run: pyinstaller --noconfirm wallshelf.spec
+      # launch the built program itself: it must scan the sample folder and draw its window
+      - run: GSK_RENDERER=cairo timeout 180 ./dist/Wallshelf-x86_64.exe --demo --shot windows.png && test -s windows.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/Wallshelf-x86_64.exe
+            windows.png
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: test
+    needs: [test, fedora, arch, windows]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y zsync
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: windows
       - run: |
           curl -fsSLo appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x appimagetool
           APPIMAGE_EXTRACT_AND_RUN=1 APPIMAGETOOL="$PWD/appimagetool" ./build-appimage.sh
-      - run: gh release create "$GITHUB_REF_NAME" dist/Wallshelf-x86_64.AppImage dist/Wallshelf-x86_64.AppImage.zsync --title "Wallshelf $GITHUB_REF_NAME" --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" dist/Wallshelf-x86_64.AppImage dist/Wallshelf-x86_64.AppImage.zsync windows/dist/Wallshelf-x86_64.exe --title "Wallshelf $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
